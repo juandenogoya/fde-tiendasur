@@ -88,7 +88,14 @@ if __name__ == "__main__":
     consultas = [
     "Quiero devolver unas zapatillas que me quedaron chicas",
     "¿Dónde está mi pedido 45821?",
+    "Me llegó un producto roto, quiero un cambio",
+    "Tengo un problema con la factura de mi compra, necesito que me ayuden con el talle de un producto",
+    "Necesito ayuda para encontrar un regalo para mi mamá, que le gustan los perfumes y los libros",
+
     ]
+
+    resumen = []
+
 
     for consulta in consultas:
         mediciones.clear()
@@ -100,3 +107,10 @@ if __name__ == "__main__":
         costo_total = sum(m["costo_usd"] for m in mediciones)
         latencia_total = sum(m["latencia_ms"] for m in mediciones)
         print(f"Total: {len(mediciones)} llamada(s), USD {costo_total:.6f}, {latencia_total:.0f} ms")
+        
+        resumen.append({"costo_usd": costo_total, "latencia_ms": latencia_total})
+
+    costo_prom = sum(r["costo_usd"] for r in resumen) / len(resumen)
+    latencia_prom = sum(r["latencia_ms"] for r in resumen) / len(resumen)
+    print(f"Promedio: USD {costo_prom:.6f}, {latencia_prom:.0f} ms")
+
