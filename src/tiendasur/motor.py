@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from openai import OpenAI, APIConnectionError, APITimeoutError, RateLimitError, InternalServerError 
 
 from contrato import validar_con_reintento
+import time
 
 
 
@@ -46,10 +47,13 @@ cliente_nvidia = OpenAI(
 # ── Errores ──────────────────────────────────────────────
 ERRORES_TRANSITORIOS = (APIConnectionError, APITimeoutError, RateLimitError, InternalServerError)
 
+PRECIO_ENTRADA = 0.33   # USD por millón de tokens (Groq, 24/12/2026)
+PRECIO_SALIDA = 0.71
 
 # ── Llamadas a los clientes ──────────────────────────────
 
 def llamar_groq(mensaje_usuario: str) -> str:
+    inicio = time.perf_counter()
     respuesta = cliente_groq.chat.completions.create(
         model = os.getenv("GROQ_MODEL"),
         messages = [
@@ -58,6 +62,18 @@ def llamar_groq(mensaje_usuario: str) -> str:
         ],
         temperature = 0.2,
     )
+
+    latencia_ms = (time.perf_counter() - inicio) * 1000
+    uso = respuesta.usage
+    
+    costo_usd = (uso.prompt_tokens * PRECIO_ENTRADA + uso.completion_tokens * PRECIO_SALIDA) / 1000000
+    print(f"Costo: USD {costo_usd:.6f}")
+    print(uso.completion_tokens_details)
+
+    
+    print(f"Tokens: entrada {uso.prompt_tokens}, salida {uso.completion_tokens}")
+    print(f"Latencia: {latencia_ms:.0f} ms")
+
     return respuesta.choices[0].message.content
 
 if __name__ == "__main__":
