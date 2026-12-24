@@ -100,7 +100,11 @@ if __name__ == "__main__":
     for consulta in consultas:
         mediciones.clear()
 
-        print(validar_con_reintento(llamar_groq, consulta))
+        try:
+            print(validar_con_reintento(llamar_groq, consulta))
+        except ERRORES_TRANSITORIOS as e:
+            print({"ok": False, "error": "api_no_disponible", "detalle": type(e).__name__})
+            continue
 
         print(mediciones)
     
@@ -110,7 +114,9 @@ if __name__ == "__main__":
         
         resumen.append({"costo_usd": costo_total, "latencia_ms": latencia_total})
 
-    costo_prom = sum(r["costo_usd"] for r in resumen) / len(resumen)
-    latencia_prom = sum(r["latencia_ms"] for r in resumen) / len(resumen)
-    print(f"Promedio: USD {costo_prom:.6f}, {latencia_prom:.0f} ms")
-
+    if resumen:
+        costo_prom = sum(r["costo_usd"] for r in resumen) / len(resumen)
+        latencia_prom = sum(r["latencia_ms"] for r in resumen) / len(resumen)
+        print(f"Promedio: USD {costo_prom:.6f}, {latencia_prom:.0f} ms")
+    else:
+        print("Sin Mediciones: No hubo consultas exitosas")
