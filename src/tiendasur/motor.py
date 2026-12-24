@@ -2,9 +2,9 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI, APIConnectionError, APITimeoutError, RateLimitError, InternalServerError 
-
-from contrato import validar_con_reintento
 import time
+from contrato import Entrada, validar_con_reintento
+from pydantic import ValidationError
 
 
 
@@ -86,6 +86,7 @@ def llamar_groq(mensaje_usuario: str) -> str:
 
 if __name__ == "__main__":
     consultas = [
+    "Hola",
     "Quiero devolver unas zapatillas que me quedaron chicas",
     "¿Dónde está mi pedido 45821?",
     "Me llegó un producto roto, quiero un cambio",
@@ -101,9 +102,15 @@ if __name__ == "__main__":
         mediciones.clear()
 
         try:
-            print(validar_con_reintento(llamar_groq, consulta))
+            entrada = Entrada(consulta=consulta)
+            print(validar_con_reintento(llamar_groq, entrada.consulta))
+
         except ERRORES_TRANSITORIOS as e:
             print({"ok": False, "error": "api_no_disponible", "detalle": type(e).__name__})
+            continue
+
+        except ValidationError as e:
+            print({"ok": False, "error": "entrada_invalida", "detalle": e.errors()[0]["msg"]})
             continue
 
         print(mediciones)
