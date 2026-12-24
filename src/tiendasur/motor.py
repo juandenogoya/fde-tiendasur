@@ -49,6 +49,7 @@ ERRORES_TRANSITORIOS = (APIConnectionError, APITimeoutError, RateLimitError, Int
 
 PRECIO_ENTRADA = 0.33   # USD por millón de tokens (Groq, 24/12/2026)
 PRECIO_SALIDA = 0.71
+mediciones = []
 
 # ── Llamadas a los clientes ──────────────────────────────
 
@@ -65,7 +66,7 @@ def llamar_groq(mensaje_usuario: str) -> str:
 
     latencia_ms = (time.perf_counter() - inicio) * 1000
     uso = respuesta.usage
-    
+
     costo_usd = (uso.prompt_tokens * PRECIO_ENTRADA + uso.completion_tokens * PRECIO_SALIDA) / 1000000
     print(f"Costo: USD {costo_usd:.6f}")
     print(uso.completion_tokens_details)
@@ -74,8 +75,20 @@ def llamar_groq(mensaje_usuario: str) -> str:
     print(f"Tokens: entrada {uso.prompt_tokens}, salida {uso.completion_tokens}")
     print(f"Latencia: {latencia_ms:.0f} ms")
 
+    mediciones.append({
+        "tokens_entrada": uso.prompt_tokens,
+        "tokens_salida": uso.completion_tokens,
+        "costo_usd": costo_usd,
+        "latencia_ms": latencia_ms,
+    })
+
     return respuesta.choices[0].message.content
 
 if __name__ == "__main__":
     print(validar_con_reintento(llamar_groq, "Quiero devolver unas zapatillas que me quedaron chicas"))
 
+    print(mediciones)
+    
+    costo_total = sum(m["costo_usd"] for m in mediciones)
+    latencia_total = sum(m["latencia_ms"] for m in mediciones)
+    print(f"Total: {len(mediciones)} llamada(s), USD {costo_total:.6f}, {latencia_total:.0f} ms")
