@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[1]
 
 load_dotenv(RAIZ / ".env")
 

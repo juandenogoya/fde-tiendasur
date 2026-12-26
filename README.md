@@ -64,7 +64,7 @@ El archivo `.env` está en `.gitignore` y no se sube al repositorio.
 Desde la raíz del proyecto, con el entorno virtual activado:
 
 ```powershell
-python src\tiendasur\motor.py
+python src\motor.py
 ```
 Procesa seis consultas de ejemplo. La primera ("Hola") es inválida a propósito, para mostrar que se frena antes de llamar al modelo:
 
@@ -85,7 +85,7 @@ El costo se calcula con los precios de Groq del 24/12/2026, definidos en `motor.
 ### Probar la validación sin clave de API
 
 ```powershell
-python src\tiendasur\contrato.py
+python src\contrato.py
 ```
 
 Utiliza respuestas simuladas y muestra una salida válida, los campos que fallan en las inválidas, el reintento y el error estructurado.
