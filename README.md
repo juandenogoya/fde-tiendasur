@@ -101,9 +101,8 @@ Utiliza respuestas simuladas y muestra una salida válida, los campos que fallan
 ├── prompts/
 │   └── agente_consulta_v1.md      prompt de sistema
 └── src/
-    └── tiendasur/
-        ├── contrato.py            clases Entrada y Salida, validación y reintento
-        └── motor.py               llamada al modelo, medición y manejo de errores
+      ├── contrato.py            clases Entrada y Salida, validación y reintento
+      └── motor.py               llamada al modelo, medición y manejo de errores
 ```
 
 ## Errores que informa
