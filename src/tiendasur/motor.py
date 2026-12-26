@@ -20,8 +20,9 @@ def _variable_obligatoria(nombre: str) -> str:
 
 GROQ_API_KEY = _variable_obligatoria("GROQ_API_KEY")
 GROQ_MODEL = _variable_obligatoria("GROQ_MODEL")
-NVIDIA_API_KEY = _variable_obligatoria("NVIDIA_API_KEY")
-NVIDIA_MODEL = _variable_obligatoria("NVIDIA_MODEL")
+
+#NVIDIA_API_KEY = _variable_obligatoria("NVIDIA_API_KEY")
+#NVIDIA_MODEL = _variable_obligatoria("NVIDIA_MODEL")
 
 
 RUTA_PROMPT = RAIZ / "prompts" / "agente_consulta_v1.md"
@@ -37,12 +38,13 @@ cliente_groq = OpenAI(
     max_retries=1,
 )
 
-cliente_nvidia = OpenAI(
-    api_key=NVIDIA_API_KEY,
-    base_url="https://integrate.api.nvidia.com/v1",
-    timeout=30,
-    max_retries=1,
-)
+# Respaldo ante 429: pendiente de conectar
+#cliente_nvidia = OpenAI(
+#    api_key=NVIDIA_API_KEY,
+#    base_url="https://integrate.api.nvidia.com/v1",
+#    timeout=30,
+#    max_retries=1,
+#)
 
 # ── Errores ──────────────────────────────────────────────
 ERRORES_TRANSITORIOS = (APIConnectionError, APITimeoutError, RateLimitError, InternalServerError)
