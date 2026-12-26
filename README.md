@@ -24,8 +24,8 @@ Si la API esta disponible el LLM recibe y envia Salida, caso contrario informa q
 - Git
 - Una clave de API de Groq, que se crea en <https://console.groq.com/keys>
 
-Groq: openai/gpt-oss-120b, Modelo principal
-NVIDIA: nvidia/nemotron-3.5-lightning-30b-a3b, Respaldo (fallback) ante el error 429 (Pendiente de Conectar)
+- Groq: openai/gpt-oss-120b, Modelo principal
+- NVIDIA: nvidia/nemotron-3.5-lightning-30b-a3b, Respaldo (fallback) ante el error 429 (Pendiente de Conectar)
 
 ## Instalación
 1. Clonar el repositorio y entrar en la carpeta:
@@ -55,8 +55,8 @@ NVIDIA: nvidia/nemotron-3.5-lightning-30b-a3b, Respaldo (fallback) ante el error
    ```
 
 2. Abrir `.env` y completar:
-GROQ_API_KEY=La clave de API de Groq 
-GROQ_MODEL=openai/gpt-oss-120b
+   - GROQ_API_KEY=La clave de API de Groq 
+   - GROQ_MODEL=openai/gpt-oss-120b
 
 El archivo `.env` está en `.gitignore` y no se sube al repositorio.
 
@@ -106,9 +106,9 @@ Utiliza respuestas simuladas y muestra una salida válida, los campos que fallan
 ```
 
 ## Errores que informa
-entrada_invalida: La consulta no cumple el contrato de Entrada
-respuesta_invalida: La respuesta del modelo no cumple el contrato de Salida después de un reintento
-api_no_disponible: Falla la conexión, se agota el tiempo, supera el límite de uso o hay un error del servidor.
+- entrada_invalida: La consulta no cumple el contrato de Entrada
+- respuesta_invalida: La respuesta del modelo no cumple el contrato de Salida después de un reintento
+- api_no_disponible: Falla la conexión, se agota el tiempo, supera el límite de uso o hay un error del servidor.
 
 ## Límites actuales
 - El modelo todavía no consulta documentos de la tienda y puede mencionar condiciones que no existen. Por eso, toda respuesta debe revisarla una persona.
